@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>自适应显示 1.png</title>
+    <style>
+        /* 全局重置：确保没有任何内边距或外边距影响布局 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f5f7fa;  /* 柔和背景，让图片更突出 */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            padding: 12px;  /* 小屏设备保留呼吸空间 */
+        }
+
+        /* 图片容器：优雅居中，并适应屏幕尺寸 */
+        .image-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1400px;   /* 在大屏上限制最大宽度，避免过度拉伸 */
+            background-color: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            padding: 16px;       /* 内部留白，让图片不贴边 */
+            transition: all 0.2s ease;
+        }
+
+        /* 图片本身：完全自适应，保持比例，不溢出 */
+        .image-wrapper img {
+            display: block;          /* 去除行内元素多余间隙 */
+            width: 100%;
+            height: auto;            /* 根据宽度自动调整高度，保持比例 */
+            max-height: 90vh;        /* 限制最大高度为视口高度的90%，防止纵向溢出 */
+            object-fit: contain;     /* 确保图片始终完整可见（等比缩放） */
+            border-radius: 16px;     /* 轻微圆角，与容器呼应 */
+            background-color: #f0f2f5; /* 加载或透明区域占位色 */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        /* 针对特别小的屏幕（如手机竖屏）优化内边距 */
+        @media (max-width: 480px) {
+            .image-wrapper {
+                padding: 8px;
+                border-radius: 20px;
+            }
+            .image-wrapper img {
+                border-radius: 12px;
+                max-height: 85vh;    /* 小屏留更多空间给状态栏 */
+            }
+        }
+
+        /* 针对大屏或超宽屏，保持图片视觉舒适 */
+        @media (min-width: 1600px) {
+            .image-wrapper {
+                padding: 24px;
+                border-radius: 40px;
+            }
+            .image-wrapper img {
+                max-height: 85vh;
+            }
+        }
+
+        /* 针对横屏或平板，适度调整 */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .image-wrapper img {
+                max-height: 80vh;
+            }
+        }
+
+        /* 可选：图片加载时的淡入效果（提升体验） */
+        .image-wrapper img {
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* 增加一个简单的说明文字（仅用于演示，不影响图片显示） 
+           如果需要完全无文字，可以删除此部分，但保留以表明设计意图 */
+        .caption {
+            position: fixed;
+            bottom: 18px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            color: #9aa3b3;
+            letter-spacing: 0.3px;
+            pointer-events: none;  /* 让点击穿透，不影响图片操作 */
+            font-weight: 400;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+            padding: 6px 0;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+        @media (max-width: 600px) {
+            .caption {
+                font-size: 12px;
+                bottom: 10px;
+                padding: 4px 0;
+                background: rgba(255,255,255,0.6);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 图片容器 -->
+    <div class="image-wrapper">
+        <!-- 
+            请确保 "1.png" 与当前 HTML 文件位于同一目录下。
+            如果图片在其他位置，请修改 src 属性为正确路径。
+            例如：src="images/1.png" 或 src="https://example.com/1.png"
+        -->
+        <img src="1.png" alt="自适应显示的图片 1.png" loading="lazy">
+    </div>
+
+    <!-- 底部优雅提示（可选），不影响图片展示，可删除 -->
+    <div class="caption">📷 图片自适应 · 1.png</div>
+
+</body>
+</html>
