@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>姚博文 · 完整星际档案</title>
     <style>
-        /* ===== 全局重置 & 星际深渊 ===== */
         * {
             margin: 0;
             padding: 0;
@@ -24,7 +23,6 @@
             position: relative;
         }
 
-        /* 星辰粒子 (纯CSS) */
         body::before {
             content: '';
             position: fixed;
@@ -35,14 +33,12 @@
                 radial-gradient(2.5px 2.5px at 60% 15%, rgba(255,255,255,0.3), transparent),
                 radial-gradient(1.8px 1.8px at 85% 65%, rgba(255,255,255,0.2), transparent),
                 radial-gradient(1.2px 1.2px at 45% 90%, rgba(255,255,255,0.35), transparent),
-                radial-gradient(2.2px 2.2px at 75% 40%, rgba(255,255,255,0.15), transparent),
-                radial-gradient(1px 1px at 95% 10%, rgba(255,255,255,0.3), transparent);
+                radial-gradient(2.2px 2.2px at 75% 40%, rgba(255,255,255,0.15), transparent);
             background-size: 400px 400px;
             pointer-events: none;
             z-index: 0;
         }
 
-        /* ===== 主卡片 · 星际卷轴 ===== */
         .profile-card {
             position: relative;
             z-index: 1;
@@ -63,7 +59,6 @@
             gap: 28px;
         }
 
-        /* ===== 标题区 ===== */
         .header {
             display: flex;
             flex-wrap: wrap;
@@ -215,96 +210,80 @@
             border-color: rgba(255, 70, 70, 0.15);
         }
 
-        /* ===== 媒体网格 (图片 + 视频) ===== */
+        /* ===== 媒体网格: 2图 + 2视频 ===== */
         .media-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            align-items: stretch;
+            gap: 20px;
         }
 
-        .image-box {
+        .media-item {
             background: #0b0f1a;
-            border-radius: 32px;
+            border-radius: 28px;
             overflow: hidden;
-            border: 1px solid rgba(80, 140, 255, 0.15);
+            border: 1px solid rgba(80, 140, 255, 0.12);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .image-box:hover {
-            transform: scale(1.01);
-            box-shadow: 0 12px 40px rgba(50, 100, 255, 0.15);
-            border-color: rgba(80, 140, 255, 0.3);
-        }
-
-        .image-box img {
-            display: block;
-            width: 100%;
-            height: auto;
-            object-fit: contain;
-            max-height: 420px;
-            background: #0b0f1a;
-        }
-
-        .video-box {
-            background: #0b0f1a;
-            border-radius: 32px;
-            overflow: hidden;
-            border: 1px solid rgba(80, 140, 255, 0.15);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
             display: flex;
             flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .video-box:hover {
+        .media-item:hover {
             transform: scale(1.01);
             box-shadow: 0 12px 40px rgba(50, 100, 255, 0.15);
             border-color: rgba(80, 140, 255, 0.3);
         }
 
-        .video-wrapper {
-            width: 100%;
-            background: #070a12;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .media-item .media-label {
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.5);
+            font-size: 0.75rem;
+            color: #8aa4d8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
         }
 
-        .video-wrapper video {
+        .media-item img,
+        .media-item video {
             display: block;
             width: 100%;
             height: auto;
-            max-height: 360px;
             object-fit: contain;
             background: #070a12;
         }
 
-        .sound-bar {
-            padding: 12px 16px 16px;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(6px);
+        .media-item img {
+            max-height: 320px;
+        }
+
+        .media-item video {
+            max-height: 300px;
+        }
+
+        /* 视频专属声音控制 */
+        .video-sound-bar {
+            padding: 10px 16px 14px;
+            background: rgba(0, 0, 0, 0.35);
             border-top: 1px solid rgba(255, 255, 255, 0.04);
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .sound-btn {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px 28px;
+            gap: 8px;
+            padding: 8px 22px;
             background: rgba(255, 255, 255, 0.06);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 60px;
             color: #d0dcff;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.25s;
@@ -328,7 +307,11 @@
             color: #b0f0b0;
         }
 
-        /* ===== 离谱清单 (扩充) ===== */
+        .sound-btn .icon {
+            font-size: 1.1rem;
+        }
+
+        /* ===== 离谱清单 ===== */
         .crazy-list {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -375,7 +358,7 @@
         @media (max-width: 860px) {
             .media-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 16px;
             }
             .profile-card {
                 padding: 24px 20px 28px;
@@ -428,11 +411,11 @@
             .crazy-item .emoji {
                 font-size: 1.2rem;
             }
-            .video-wrapper video {
-                max-height: 240px;
+            .media-item img {
+                max-height: 220px;
             }
-            .image-box img {
-                max-height: 260px;
+            .media-item video {
+                max-height: 200px;
             }
             .info-item .value {
                 font-size: 1.1rem;
@@ -445,7 +428,6 @@
             }
         }
 
-        /* 辉光装饰 */
         .glow {
             position: absolute;
             border-radius: 50%;
@@ -550,35 +532,63 @@
             </div>
         </div>
 
-        <!-- 媒体网格: 图片 + 视频 -->
+        <!-- ===== 媒体网格: 2张图片 + 2个视频 ===== -->
         <div class="media-grid">
-            <div class="image-box">
-                <img src="1.png" alt="姚博文 · 星际影像" loading="lazy">
+            <!-- 图片1 -->
+            <div class="media-item">
+                <div class="media-label">📸 星际影像 · 1.png</div>
+                <img src="1.png" alt="姚博文 影像1" loading="lazy">
             </div>
-            <div class="video-box">
-                <div class="video-wrapper">
-                    <video 
-                        id="myVideo"
-                        src="2.mp4" 
-                        autoplay 
-                        muted 
-                        loop 
-                        playsinline 
-                        preload="metadata"
-                    >
-                        您的浏览器不支持视频播放。
-                    </video>
-                </div>
-                <div class="sound-bar">
-                    <button class="sound-btn" id="soundToggle">
+            <!-- 图片2 -->
+            <div class="media-item">
+                <div class="media-label">📸 星际影像 · 2.png</div>
+                <img src="2.png" alt="姚博文 影像2" loading="lazy">
+            </div>
+            <!-- 视频1 -->
+            <div class="media-item">
+                <div class="media-label">🎬 星际记录 · 1.mp4</div>
+                <video 
+                    id="video1"
+                    src="1.mp4" 
+                    autoplay 
+                    muted 
+                    loop 
+                    playsinline 
+                    preload="metadata"
+                >
+                    您的浏览器不支持视频播放。
+                </video>
+                <div class="video-sound-bar">
+                    <button class="sound-btn" data-video="video1">
                         <span class="icon">🔇</span>
-                        <span class="label">开启声音 · 聆听脑波</span>
+                        <span class="label">开启声音</span>
+                    </button>
+                </div>
+            </div>
+            <!-- 视频2 -->
+            <div class="media-item">
+                <div class="media-label">🎬 星际记录 · 2.mp4</div>
+                <video 
+                    id="video2"
+                    src="2.mp4" 
+                    autoplay 
+                    muted 
+                    loop 
+                    playsinline 
+                    preload="metadata"
+                >
+                    您的浏览器不支持视频播放。
+                </video>
+                <div class="video-sound-bar">
+                    <button class="sound-btn" data-video="video2">
+                        <span class="icon">🔇</span>
+                        <span class="label">开启声音</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- 离谱清单 (扩充) -->
+        <!-- 离谱清单 -->
         <div class="crazy-list">
             <div class="crazy-item">
                 <span class="emoji">🧠</span>
@@ -633,60 +643,68 @@
         </div>
     </div>
 
-    <!-- ===== JS: 声音控制 ===== -->
+    <!-- ===== JS: 多视频声音控制 ===== -->
     <script>
         (function() {
-            const video = document.getElementById('myVideo');
-            const btn = document.getElementById('soundToggle');
-            const icon = btn.querySelector('.icon');
-            const label = btn.querySelector('.label');
+            // 为所有声音按钮绑定事件
+            document.querySelectorAll('.sound-btn').forEach(btn => {
+                const videoId = btn.dataset.video;
+                const video = document.getElementById(videoId);
+                if (!video) return;
 
-            function updateUI(isUnmuted) {
-                if (isUnmuted) {
-                    icon.textContent = '🔊';
-                    label.textContent = '声音已开 · 脑波共振';
-                    btn.classList.add('unmuted');
-                } else {
-                    icon.textContent = '🔇';
-                    label.textContent = '开启声音 · 聆听脑波';
-                    btn.classList.remove('unmuted');
+                const icon = btn.querySelector('.icon');
+                const label = btn.querySelector('.label');
+
+                function updateUI(isUnmuted) {
+                    if (isUnmuted) {
+                        icon.textContent = '🔊';
+                        label.textContent = '声音已开';
+                        btn.classList.add('unmuted');
+                    } else {
+                        icon.textContent = '🔇';
+                        label.textContent = '开启声音';
+                        btn.classList.remove('unmuted');
+                    }
                 }
-            }
 
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                if (video.muted) {
-                    video.muted = false;
-                    video.play().catch(() => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (video.muted) {
+                        video.muted = false;
+                        video.play().catch(() => {
+                            video.muted = true;
+                            updateUI(false);
+                        });
+                        updateUI(true);
+                    } else {
                         video.muted = true;
                         updateUI(false);
-                    });
-                    updateUI(true);
-                } else {
-                    video.muted = true;
-                    updateUI(false);
-                }
-            });
+                    }
+                });
 
-            video.addEventListener('click', function() {
-                if (video.muted) {
-                    video.muted = false;
-                    video.play().catch(() => {});
-                    updateUI(true);
-                } else {
-                    video.muted = true;
-                    updateUI(false);
-                }
-            });
+                // 点击视频本身也可切换
+                video.addEventListener('click', function() {
+                    if (video.muted) {
+                        video.muted = false;
+                        video.play().catch(() => {});
+                        updateUI(true);
+                    } else {
+                        video.muted = true;
+                        updateUI(false);
+                    }
+                });
 
-            updateUI(false);
+                // 初始状态
+                updateUI(false);
 
-            video.addEventListener('volumechange', function() {
-                if (video.muted === false && !btn.classList.contains('unmuted')) {
-                    updateUI(true);
-                } else if (video.muted === true && btn.classList.contains('unmuted')) {
-                    updateUI(false);
-                }
+                // 同步状态
+                video.addEventListener('volumechange', function() {
+                    if (video.muted === false && !btn.classList.contains('unmuted')) {
+                        updateUI(true);
+                    } else if (video.muted === true && btn.classList.contains('unmuted')) {
+                        updateUI(false);
+                    }
+                });
             });
         })();
     </script>
