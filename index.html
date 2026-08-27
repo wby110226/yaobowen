@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>姚博文 · 星际档案</title>
+    <title>姚博文 · 完整星际档案</title>
     <style>
-        /* ===== 全局重置 & 星际氛围 ===== */
+        /* ===== 全局重置 & 星际深渊 ===== */
         * {
             margin: 0;
             padding: 0;
@@ -13,7 +13,7 @@
         }
 
         body {
-            background: radial-gradient(ellipse at 30% 40%, #0b0e1a, #03050b);
+            background: radial-gradient(ellipse at 20% 30%, #0b0f1f, #03050b);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -24,41 +24,40 @@
             position: relative;
         }
 
-        /* 星尘背景 (纯CSS装饰) */
+        /* 星辰粒子 (纯CSS) */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
             background-image: 
-                radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.3), transparent),
-                radial-gradient(2px 2px at 40% 70%, rgba(255,255,255,0.2), transparent),
-                radial-gradient(3px 3px at 70% 20%, rgba(255,255,255,0.25), transparent),
-                radial-gradient(2px 2px at 90% 80%, rgba(255,255,255,0.2), transparent),
-                radial-gradient(1px 1px at 10% 90%, rgba(255,255,255,0.3), transparent),
-                radial-gradient(2px 2px at 60% 50%, rgba(255,255,255,0.15), transparent),
-                radial-gradient(3px 3px at 85% 45%, rgba(255,255,255,0.2), transparent);
-            background-size: 300px 300px;
+                radial-gradient(1.5px 1.5px at 10% 20%, rgba(255,255,255,0.4), transparent),
+                radial-gradient(2px 2px at 30% 70%, rgba(255,255,255,0.25), transparent),
+                radial-gradient(2.5px 2.5px at 60% 15%, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1.8px 1.8px at 85% 65%, rgba(255,255,255,0.2), transparent),
+                radial-gradient(1.2px 1.2px at 45% 90%, rgba(255,255,255,0.35), transparent),
+                radial-gradient(2.2px 2.2px at 75% 40%, rgba(255,255,255,0.15), transparent),
+                radial-gradient(1px 1px at 95% 10%, rgba(255,255,255,0.3), transparent);
+            background-size: 400px 400px;
             pointer-events: none;
             z-index: 0;
         }
 
-        /* ===== 主卡片 · 星际档案 ===== */
+        /* ===== 主卡片 · 星际卷轴 ===== */
         .profile-card {
             position: relative;
             z-index: 1;
-            max-width: 1100px;
+            max-width: 1200px;
             width: 100%;
-            background: rgba(12, 16, 28, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(100, 140, 255, 0.2);
-            border-radius: 56px;
-            padding: 32px 32px 40px;
+            background: rgba(10, 14, 26, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(80, 140, 255, 0.15);
+            border-radius: 60px;
+            padding: 32px 34px 40px;
             box-shadow: 
-                0 40px 80px -20px rgba(0, 0, 0, 0.8),
-                0 0 0 1px rgba(70, 130, 255, 0.1) inset,
-                0 0 40px rgba(60, 120, 255, 0.08);
-            transition: all 0.3s ease;
+                0 50px 90px -30px rgba(0, 0, 0, 0.9),
+                0 0 0 1px rgba(70, 130, 255, 0.08) inset,
+                0 0 60px rgba(50, 100, 255, 0.06);
             display: flex;
             flex-direction: column;
             gap: 28px;
@@ -70,36 +69,36 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: flex-end;
-            border-bottom: 1px solid rgba(100, 160, 255, 0.15);
-            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(100, 160, 255, 0.12);
+            padding-bottom: 14px;
         }
 
         .title-group h1 {
-            font-size: 2.6rem;
+            font-size: 2.8rem;
             font-weight: 700;
             letter-spacing: 2px;
-            background: linear-gradient(135deg, #b7d9ff, #7aa9ff, #4a7fff);
+            background: linear-gradient(135deg, #c8deff, #7aa9ff, #4a7fff);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            text-shadow: 0 0 30px rgba(70, 130, 255, 0.2);
+            text-shadow: 0 0 40px rgba(70, 130, 255, 0.15);
             line-height: 1.1;
         }
 
         .title-group .sub {
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: #8aa4d8;
-            letter-spacing: 4px;
+            letter-spacing: 5px;
             margin-top: 4px;
-            opacity: 0.8;
+            opacity: 0.7;
             font-weight: 300;
         }
 
         .badge {
-            background: rgba(255, 215, 0, 0.12);
-            border: 1px solid rgba(255, 215, 0, 0.2);
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.15);
             border-radius: 60px;
-            padding: 8px 20px;
+            padding: 8px 22px;
             font-size: 0.85rem;
             color: #f5d742;
             backdrop-filter: blur(4px);
@@ -107,31 +106,113 @@
             letter-spacing: 1px;
         }
 
-        /* ===== 核心简介 · 离谱传记 ===== */
-        .bio {
-            background: rgba(20, 30, 60, 0.4);
-            border-radius: 32px;
-            padding: 20px 28px;
-            border-left: 4px solid #4a7fff;
+        /* ===== 简介 + 发现过程 ===== */
+        .bio-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+        }
+
+        .bio-card {
+            background: rgba(16, 24, 48, 0.5);
+            border-radius: 28px;
+            padding: 20px 24px;
+            border-left: 3px solid #4a7fff;
             backdrop-filter: blur(4px);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
         }
 
-        .bio p {
-            font-size: 1.1rem;
+        .bio-card p {
+            font-size: 1.05rem;
             line-height: 1.7;
             color: #d6e2ff;
             text-shadow: 0 2px 4px rgba(0,0,0,0.3);
         }
 
-        .bio strong {
+        .bio-card strong {
             color: #ffd966;
             font-weight: 600;
         }
 
-        .bio .highlight {
+        .bio-card .highlight {
             color: #7fc9ff;
             font-weight: 500;
+        }
+
+        .discovery-card {
+            background: rgba(16, 24, 48, 0.4);
+            border-radius: 28px;
+            padding: 20px 24px;
+            border-left: 3px solid #ff9f4a;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .discovery-card h3 {
+            color: #ffb347;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .discovery-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #c8d8ff;
+        }
+
+        /* ===== 特征 + 危险等级 + 坐骑 ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .info-item {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 24px;
+            padding: 16px 18px;
+            border: 1px solid rgba(100, 150, 255, 0.06);
+            backdrop-filter: blur(2px);
+            transition: 0.2s;
+        }
+
+        .info-item:hover {
+            border-color: rgba(100, 180, 255, 0.15);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .info-item .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #7a94c8;
+            opacity: 0.7;
+        }
+
+        .info-item .value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 4px;
+            color: #e8f0ff;
+        }
+
+        .info-item .desc {
+            font-size: 0.9rem;
+            color: #a8bce0;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        .danger {
+            color: #ff7b7b;
+        }
+        .danger-bg {
+            background: rgba(255, 70, 70, 0.08);
+            border-color: rgba(255, 70, 70, 0.15);
         }
 
         /* ===== 媒体网格 (图片 + 视频) ===== */
@@ -142,7 +223,6 @@
             align-items: stretch;
         }
 
-        /* 图片容器 */
         .image-box {
             background: #0b0f1a;
             border-radius: 32px;
@@ -166,11 +246,10 @@
             width: 100%;
             height: auto;
             object-fit: contain;
-            max-height: 460px;
+            max-height: 420px;
             background: #0b0f1a;
         }
 
-        /* 视频容器 (含控制) */
         .video-box {
             background: #0b0f1a;
             border-radius: 32px;
@@ -200,12 +279,11 @@
             display: block;
             width: 100%;
             height: auto;
-            max-height: 380px;
+            max-height: 360px;
             object-fit: contain;
             background: #070a12;
         }
 
-        /* 声音控制条 (内嵌在视频下方) */
         .sound-bar {
             padding: 12px 16px 16px;
             background: rgba(0, 0, 0, 0.4);
@@ -250,37 +328,33 @@
             color: #b0f0b0;
         }
 
-        .sound-btn .icon {
-            font-size: 1.2rem;
-        }
-
-        /* ===== 离谱清单 ===== */
+        /* ===== 离谱清单 (扩充) ===== */
         .crazy-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 14px;
-            background: rgba(0, 0, 0, 0.25);
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.2);
             border-radius: 28px;
-            padding: 20px 24px;
-            border: 1px solid rgba(100, 150, 255, 0.06);
+            padding: 18px 22px;
+            border: 1px solid rgba(100, 150, 255, 0.05);
         }
 
         .crazy-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 0.95rem;
+            gap: 10px;
+            font-size: 0.9rem;
             color: #c8d8ff;
             padding: 4px 0;
         }
 
         .crazy-item .emoji {
-            font-size: 1.6rem;
-            filter: drop-shadow(0 0 6px rgba(100, 180, 255, 0.2));
+            font-size: 1.5rem;
+            filter: drop-shadow(0 0 6px rgba(100, 180, 255, 0.15));
         }
 
         .crazy-item .label {
-            opacity: 0.8;
+            opacity: 0.7;
         }
 
         .crazy-item .value {
@@ -289,6 +363,15 @@
         }
 
         /* ===== 响应式 ===== */
+        @media (max-width: 1024px) {
+            .bio-grid {
+                grid-template-columns: 1fr;
+            }
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
         @media (max-width: 860px) {
             .media-grid {
                 grid-template-columns: 1fr;
@@ -299,18 +382,18 @@
                 border-radius: 40px;
             }
             .title-group h1 {
-                font-size: 2.0rem;
+                font-size: 2.2rem;
             }
             .badge {
                 font-size: 0.7rem;
                 padding: 6px 14px;
             }
-            .bio p {
-                font-size: 1rem;
-            }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 640px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
             body { padding: 12px; }
             .profile-card {
                 padding: 16px 14px 20px;
@@ -318,26 +401,26 @@
                 gap: 20px;
             }
             .title-group h1 {
-                font-size: 1.6rem;
+                font-size: 1.7rem;
             }
             .header {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                gap: 8px;
             }
             .badge {
                 align-self: flex-start;
             }
-            .bio {
-                padding: 16px 18px;
+            .bio-card, .discovery-card {
+                padding: 16px;
             }
-            .bio p {
+            .bio-card p {
                 font-size: 0.95rem;
             }
             .crazy-list {
                 grid-template-columns: 1fr 1fr;
-                padding: 16px;
-                gap: 10px;
+                padding: 14px;
+                gap: 8px;
             }
             .crazy-item {
                 font-size: 0.8rem;
@@ -345,88 +428,133 @@
             .crazy-item .emoji {
                 font-size: 1.2rem;
             }
-            .sound-btn {
-                padding: 8px 18px;
-                font-size: 0.75rem;
-            }
             .video-wrapper video {
-                max-height: 260px;
+                max-height: 240px;
             }
             .image-box img {
-                max-height: 280px;
+                max-height: 260px;
+            }
+            .info-item .value {
+                font-size: 1.1rem;
             }
         }
 
-        @media (max-width: 380px) {
+        @media (max-width: 400px) {
             .crazy-list {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* 微光晕 */
+        /* 辉光装饰 */
         .glow {
             position: absolute;
             border-radius: 50%;
-            filter: blur(80px);
+            filter: blur(100px);
             pointer-events: none;
             z-index: 0;
         }
         .glow-1 {
-            width: 300px;
-            height: 300px;
-            background: rgba(60, 120, 255, 0.08);
-            top: -100px;
-            right: -60px;
-        }
-        .glow-2 {
             width: 400px;
             height: 400px;
-            background: rgba(150, 80, 255, 0.06);
-            bottom: -120px;
-            left: -100px;
+            background: rgba(60, 120, 255, 0.06);
+            top: -150px;
+            right: -80px;
+        }
+        .glow-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(150, 80, 255, 0.05);
+            bottom: -180px;
+            left: -120px;
         }
     </style>
 </head>
 <body>
 
-    <!-- 背景辉光 (装饰) -->
     <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
 
-    <!-- ===== 主卡片 ===== -->
     <div class="profile-card">
 
         <!-- 标题 -->
         <div class="header">
             <div class="title-group">
-                <h1>⚡ 姚博文 · 星际档案</h1>
-                <div class="sub">VIRGO · EXTRATERRESTRIAL · 脑波紊乱</div>
+                <h1>⚡ 姚博文 · 完整星际档案</h1>
+                <div class="sub">VIRGO · 脑瘫量子态 · 坐骑: 隐形女特务</div>
             </div>
             <div class="badge">🛸 编号: XR-07 · 处女座α区</div>
         </div>
 
-        <!-- 离谱传记 -->
-        <div class="bio">
-            <p>
-                <strong>姚博文</strong>，来自 <span class="highlight">处女座星系团边缘</span> 的“高维脑瘫”个体，
-                因在一次 <strong>超新星脑电波对冲实验</strong> 中意外被卷入地球大气层，
-                从此定居于 <span class="highlight">中国湖南</span> 某神秘坐标。
-                他的大脑皮层呈 <strong>螺旋量子态</strong>，能够接收 <span class="highlight">50% 的宇宙微波背景辐射</span>，
-                但无法分辨 <strong>周一和周二</strong> 的区别。
-                据不可靠消息，他曾在 <span class="highlight">半人马座α</span> 星云担任“<strong>情绪垃圾处理员</strong>”，
-                后因 <strong>把客户的情绪全部反向编译成俄语</strong> 而被星际工会除名。
-                如今他主要研究 <strong>“如何用香蕉皮预测股市”</strong>，并坚称自己 <span class="highlight">“脑瘫但快乐”</span>。
-            </p>
+        <!-- 简介 + 发现过程 -->
+        <div class="bio-grid">
+            <div class="bio-card">
+                <p>
+                    <strong>姚博文</strong>，来自 <span class="highlight">处女座星系团边缘</span> 的“高维脑瘫”个体，
+                    因在一次 <strong>超新星脑电波对冲实验</strong> 中意外被卷入地球大气层，
+                    从此定居于 <span class="highlight">中国湖南</span> 某神秘坐标。
+                    他的大脑皮层呈 <strong>螺旋量子态</strong>，能够接收 <span class="highlight">50% 的宇宙微波背景辐射</span>，
+                    但无法分辨 <strong>周一和周二</strong> 的区别。
+                    据不可靠消息，他曾在 <span class="highlight">半人马座α</span> 星云担任“<strong>情绪垃圾处理员</strong>”，
+                    后因 <strong>把客户的情绪全部反向编译成俄语</strong> 而被星际工会除名。
+                    如今他主要研究 <strong>“如何用香蕉皮预测股市”</strong>，并坚称自己 <span class="highlight">“脑瘫但快乐”</span>。
+                </p>
+            </div>
+            <div class="discovery-card">
+                <h3>🔭 发现过程</h3>
+                <p>
+                    公元2023年，<strong>湖南邵阳</strong> 上空出现异常引力波信号， 
+                    当地农民 <span class="highlight">王大爷</span> 目击一个 <strong>发着蓝光的类人生物</strong> 
+                    从 <span class="highlight">“一朵会说话的云”</span> 中跌落， 
+                    砸穿了 <strong>三栋鸡窝</strong> 和 <strong>一辆五菱宏光</strong>。 
+                    星际调查局（ISA）介入后，发现其脑电波 <strong>与地球所有生物不匹配</strong>， 
+                    且能 <span class="highlight">“用舌头舔出WiFi密码”</span>。 
+                    经过 <strong>72小时</strong> 的“香蕉皮诱导测试”，确认其为 <strong>处女座α区流浪个体</strong>， 
+                    因 <span class="highlight">“脑子被驴踢了”</span> 导致导航系统永久性紊乱。
+                </p>
+            </div>
+        </div>
+
+        <!-- 特征 + 危险等级 + 坐骑 -->
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="label">🧬 特征</div>
+                <div class="value">量子脑瘫 · 螺旋皮层</div>
+                <div class="desc">
+                    脑电波呈 <strong>🌊 正弦混沌态</strong>，可 <span class="highlight">隔空点亮灯泡</span>， 
+                    但 <strong>无法记住圆周率后三位</strong>。 
+                    眼球可 <span class="highlight">独立旋转360°</span>，用于 <strong>“监视邻居家的猫”</strong>。
+                </div>
+            </div>
+            <div class="info-item danger-bg">
+                <div class="label">⚠️ 危险等级</div>
+                <div class="value danger">▣ 银河级 · 不可控</div>
+                <div class="desc">
+                    能力：<strong>情绪污染</strong>（半径50米内所有生物开始 <span class="highlight">跳踢踏舞</span>），
+                    弱点：<span class="highlight">“听到《最炫民族风》会立即昏迷”</span>。 
+                    已造成 <strong>7次</strong> 小规模时空褶皱，但 <span class="highlight">均被误认为“广场舞新编”</span>。
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="label">🛵 坐骑 · 隐形女特务</div>
+                <div class="value">🚺 代号: 电瓶车</div>
+                <div class="desc">
+                    <strong>隐形女特务</strong>，来自 <span class="highlight">仙女座星系</span>， 
+                    可 <strong>伪装成任何型号的电瓶车</strong>， 
+                    日常形态为 <span class="highlight">“雅迪 · 星空灰”</span>。 
+                    具备 <span class="highlight">量子隐身</span> 能力， 
+                    但 <strong>一旦电量低于20% 就会暴露真身</strong>， 
+                    并开始 <span class="highlight">“用天津话抱怨”</span>。 
+                    已陪伴姚博文 <strong>跨越3个星系</strong>， 
+                    主要功能：<span class="highlight">躲避城管</span> 和 <span class="highlight">“买煎饼果子时打掩护”</span>。
+                </div>
+            </div>
         </div>
 
         <!-- 媒体网格: 图片 + 视频 -->
         <div class="media-grid">
-            <!-- 图片 -->
             <div class="image-box">
                 <img src="1.png" alt="姚博文 · 星际影像" loading="lazy">
             </div>
-
-            <!-- 视频 + 声音控制 -->
             <div class="video-box">
                 <div class="video-wrapper">
                     <video 
@@ -450,7 +578,7 @@
             </div>
         </div>
 
-        <!-- 离谱清单 (越离谱越好) -->
+        <!-- 离谱清单 (扩充) -->
         <div class="crazy-list">
             <div class="crazy-item">
                 <span class="emoji">🧠</span>
@@ -492,6 +620,16 @@
                 <span class="label">终极目标:</span>
                 <span class="value">教会猫说俄语</span>
             </div>
+            <div class="crazy-item">
+                <span class="emoji">🐴</span>
+                <span class="label">脑子被啥踢了:</span>
+                <span class="value">🪐 星际驴 (已灭绝)</span>
+            </div>
+            <div class="crazy-item">
+                <span class="emoji">🛵</span>
+                <span class="label">坐骑真身:</span>
+                <span class="value">隐形女特务 · 雅迪</span>
+            </div>
         </div>
     </div>
 
@@ -530,7 +668,6 @@
                 }
             });
 
-            // 点击视频本身也可切换
             video.addEventListener('click', function() {
                 if (video.muted) {
                     video.muted = false;
@@ -542,10 +679,8 @@
                 }
             });
 
-            // 初始状态: 静音
             updateUI(false);
 
-            // 同步状态 (如被浏览器强制改变)
             video.addEventListener('volumechange', function() {
                 if (video.muted === false && !btn.classList.contains('unmuted')) {
                     updateUI(true);
